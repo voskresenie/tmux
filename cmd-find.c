@@ -929,6 +929,7 @@ cmd_find_target(struct cmd_find_state *fs, struct cmdq_item *item,
 	const char		*session, *window, *pane, *s;
 	int			 window_only = 0, pane_only = 0;
 
+	target = format_single(item, target, cmdq_get_client(item), NULL, NULL, NULL);
 	/* Can fail flag implies quiet. */
 	if (flags & CMD_FIND_CANFAIL)
 		flags |= CMD_FIND_QUIET;

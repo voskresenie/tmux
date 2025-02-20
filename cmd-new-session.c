@@ -129,8 +129,9 @@ cmd_new_session_exec(struct cmd *self, struct cmdq_item *item)
 	}
 
 	/* Is this going to be part of a session group? */
-	group = args_get(args, 't');
-	if (group != NULL) {
+	tmp = args_get(args, 't');
+	if (tmp != NULL) {
+		group = format_single(item, tmp, c, NULL, NULL, NULL);
 		groupwith = target->s;
 		if (groupwith == NULL)
 			sg = session_group_find(group);
